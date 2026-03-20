@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Model weights and memory banks
+*.pt
+*.pth
+
+# Dataset folders
+dataset/
+defect-detection/
+
+# Generated output artifacts
+results/
+heatmaps/
+*.png
+*.jpg
+
+# Evaluation logs
+eval_output.txt
+auroc_result.txt
+
+# Threshold calibration (regenerated per run)
+threshold.json
