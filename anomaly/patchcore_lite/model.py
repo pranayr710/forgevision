@@ -3,64 +3,70 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torchvision.models as models
 
+
 class PatchCoreModel(nn.Module):
     def __init__(self, backbone='resnet18'):
         super().__init__()
         self.backbone_name = backbone
-        
+
         if backbone == 'resnet18':
-            # Load pretrained ResNet18
-            self.backbone = models.resnet18(pretrained=True)
-            
-            # Freeze all weights
+            # FIX: Use non-deprecated weights API (replaces pretrained=True)
+            self.backbone = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
+
+            # Freeze all backbone weights — no gradients needed
             for param in self.backbone.parameters():
                 param.requires_grad = False
-                
+
             self.features = {}
-            
-            # Register hooks to extract intermediate features
+
+            # Register hooks to capture intermediate feature maps
             def get_features(name):
                 def hook(model, input, output):
                     self.features[name] = output
                 return hook
-                
+
             self.backbone.layer2.register_forward_hook(get_features('layer2'))
             self.backbone.layer3.register_forward_hook(get_features('layer3'))
-            
+
         elif backbone == 'dinov2':
-            self.backbone = torch.hub.load('facebookresearch/dinov2', 'dinov2_vits14', pretrained=True)
+            self.backbone = torch.hub.load(
+                'facebookresearch/dinov2', 'dinov2_vits14', pretrained=True
+            )
             for param in self.backbone.parameters():
                 param.requires_grad = False
-        
+
     def forward(self, x):
         if self.backbone_name == 'resnet18':
-            # We don't care about the final classification output,
-            # but running forward triggers the hooks.
+            # Forward pass triggers the registered hooks
             _ = self.backbone(x)
-            
-            layer2_feat = self.features['layer2'] # (B, 128, H2, W2)
-            layer3_feat = self.features['layer3'] # (B, 256, H3, W3)
-            
-            # Resize layer3 features to match layer2 spatial dimensions
+
+            layer2_feat = self.features['layer2']  # (B, 128, H2, W2)
+            layer3_feat = self.features['layer3']  # (B, 256, H3, W3)
+
+            # Upsample layer3 to match layer2 spatial resolution
             layer3_feat_resized = F.interpolate(
-                layer3_feat, 
-                size=layer2_feat.shape[2:], 
-                mode='bilinear', 
+                layer3_feat,
+                size=layer2_feat.shape[2:],
+                mode='bilinear',
                 align_corners=False
             )
-            
-            # [FIX] Balanced Multi-Layer Feature Fusion
-            # Concatenate features along channel dimension, scaling layer3 by 0.5
-            fused_features = torch.cat([layer2_feat, 0.5 * layer3_feat_resized], dim=1) # (B, 128+256, H2, W2)
-            
+
+            # FIX BUG #1: L2-normalize each layer independently before concatenation.
+            # This is the mathematically correct PatchCore multi-scale fusion strategy.
+            # The previous approach (0.5 * layer3) distorted Euclidean distances because
+            # cdist is not scale-invariant — scaled dimensions contribute less variance.
+            layer2_norm = F.normalize(layer2_feat, p=2, dim=1)  # (B, 128, H2, W2)
+            layer3_norm = F.normalize(layer3_feat_resized, p=2, dim=1)  # (B, 256, H2, W2)
+
+            fused_features = torch.cat([layer2_norm, layer3_norm], dim=1)  # (B, 384, H2, W2)
+
             B, C, H, W = fused_features.shape
-            
-            # Convert to patch embeddings
-            # Reshape to (B * H * W, C)
+
+            # Convert spatial feature map to patch embeddings: (B*H*W, C)
             patch_features = fused_features.permute(0, 2, 3, 1).reshape(-1, C)
-            
+
             return patch_features, (H, W)
-            
+
         elif self.backbone_name == 'dinov2':
             ret = self.backbone(x, is_training=False)
             tokens = ret['x_norm_patchtokens']

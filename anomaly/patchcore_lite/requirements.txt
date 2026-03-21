@@ -1,8 +1,9 @@
-torch
-torchvision
-numpy
-opencv-python
-scikit-learn
-Pillow
-tqdm
-matplotlib
+torch==2.2.2
+torchvision==0.17.2
+numpy==1.26.4
+opencv-python==4.9.0.80
+scikit-learn==1.4.2
+Pillow==10.3.0
+gradio==4.31.0
+tqdm==4.66.4
+matplotlib==3.8.4
