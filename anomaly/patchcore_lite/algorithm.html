@@ -1,0 +1,34 @@
+# Algorithm Documentation
+
+## PatchCore-Lite Explanation
+PatchCore-Lite is a lightweight version of the PatchCore framework designed for anomaly detection in images. It focuses on efficient feature extraction and minimizes the memory footprint while maintaining performance.
+
+## Feature Extraction
+Feature extraction involves transforming the input images into a set of features that can effectively describe the content of the images. This is typically done using a pre-trained convolutional neural network (CNN) to extract relevant features.
+
+## Memory Bank Construction
+The memory bank stores the extracted features for reference during the anomaly detection process. It allows for quick access to features from previously seen patches, enabling efficient comparison during the detection phase.
+
+## Anomaly Detection Pipeline
+The anomaly detection pipeline includes the following steps:
+1. Load the input image.
+2. Extract features using the CNN.
+3. Compare the features against those in the memory bank.
+4. Identify patches that deviate significantly from the norm as anomalies.
+
+## Heatmap Generation
+Heatmaps are generated to visualize the areas of the image that are most affected by anomalies. This is typically accomplished by overlaying the anomaly scores onto the original image to highlight affected regions.
+
+## Implementation Details
+- Developed in Python
+- Utilizes libraries such as PyTorch for deep learning
+- Memory-efficient algorithms to reduce computational load
+
+## Performance Metrics
+The performance of the algorithm can be measured using the following metrics:
+- Precision
+- Recall
+- F1 Score
+- ROC-AUC
+
+By evaluating these metrics, we can ensure that the algorithm performs well across different datasets and conditions.
