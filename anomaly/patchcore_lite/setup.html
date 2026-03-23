@@ -1,0 +1,40 @@
+# Setup Instructions
+
+## System Requirements
+- Operating System: Linux, macOS, or Windows
+- Python version: 3.7 or above
+- Dependencies: Required packages listed in `requirements.txt`
+
+## Installation Steps
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/pranayr710/Self-Supervised-Defect-Detection.git
+   cd Self-Supervised-Defect-Detection
+   ```
+2. Create a virtual environment (optional but recommended):
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+   ```
+3. Install the required packages:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## Project Structure
+```
+Self-Supervised-Defect-Detection/
+├── data/                  # Dataset files
+├── scripts/               # Scripts for training and evaluation
+├── models/                # Model definitions
+├── requirements.txt       # Python dependencies
+└── setup.html             # Setup Instructions
+```
+
+## Troubleshooting Guide
+- **Issue:** Errors during installation
+  - **Solution:** Ensure all dependencies in `requirements.txt` are installed and compatible with your Python version.
+- **Issue:** Environment-related issues
+  - **Solution:** Try running your scripts within the virtual environment to avoid conflicts.
+- **Issue:** Model not training properly
+  - **Solution:** Check the configuration of the training parameters and review the data being used.
