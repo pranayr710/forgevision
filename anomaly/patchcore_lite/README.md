@@ -1,15 +1,3 @@
----
-title: Defect AI
-emoji: 🔍
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-sdk_version: 4.44.1
-app_file: app.py
-pinned: false
-python_version: "3.10"
----
-
 # Self-Supervised Defect Detection (PatchCore-Lite)
 
 An end-to-end **"Label-Free"** computer vision pipeline for detecting unknown surface defects, training **exclusively** on images of perfect parts.
