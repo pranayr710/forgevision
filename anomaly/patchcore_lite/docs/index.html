@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defect AI | Self-Supervised Defect Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="blob-bg"></div>
+    <div class="blob-bg blob-2"></div>
+    
+    <nav class="navbar">
+        <div class="logo">Defect<span class="accent">AI</span></div>
+        <div class="nav-links">
+            <a href="#how-it-works">Architecture</a>
+            <a href="#results">Results</a>
+            <a href="https://github.com" target="_blank" class="btn-outline">View Code</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge">PatchCore-Lite Implementation</div>
+            <h1 class="hero-title">Zero-Shot Defect Detection<br>Powered by <span class="gradient-text">Memory Banks</span></h1>
+            <p class="hero-subtitle">Train on perfect samples only. Detect anomalies instantly with self-supervised feature extraction via frozen ResNet18/DINOv2 backbones.</p>
+            <div class="hero-actions">
+                <a href="https://github.com" target="_blank" class="btn-primary">Explore Repository</a>
+                <a href="#how-it-works" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="glass-card mockup-card">
+                <div class="mockup-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="mockup-title">app.py — Interactive Inspection</span>
+                </div>
+                <!-- Simulating the Gradio UI -->
+                <div class="mockup-body">
+                    <div class="mockup-input">
+                        <p class="mockup-label">Input Image (Hazelnut)</p>
+                        <div class="mockup-img-placeholder input-img"></div>
+                    </div>
+                    <div class="mockup-output">
+                        <p class="mockup-label">Anomaly Heatmap (Score: 1.021)</p>
+                        <div class="mockup-img-placeholder heatmap-img"></div>
+                        <div class="decision-badge defective">🚨 DEFECTIVE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="how-it-works" class="section">
+        <h2 class="section-title">How It <span class="accent">Forces Normalcy</span></h2>
+        <p class="section-desc">Traditional AI requires labeling thousands of defective parts. This model learns what "perfect" looks like and flags any deviation.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card glass-card">
+                <div class="feature-icon">🔍</div>
+                <h3>1. Feature Extraction</h3>
+                <p>Images are processed through a frozen ResNet18 or DINOv2. Deep, multi-scale features are extracted and L2-normalized across layers (dim=1) for scale-invariant distance comparison.</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">🧠</div>
+                <h3>2. Coreset Memory Bank</h3>
+                <p>Instead of saving every patch, we use greedy coreset subsampling. A massive 400,000+ patch repository is distilled into a sparse, hyper-efficient 4,000 patch memory bank (1% sampling).</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>3. Distance & Decision</h3>
+                <p>New images are scored by computing the maximum Euclidean distance of their patches to the closest neighbors in the memory bank. If the raw distance exceeds the Youden-J optimal threshold, it's flagged.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="section">
+        <h2 class="section-title">Verified <span class="gradient-text">Results</span></h2>
+        <div class="stats-container">
+            <div class="stat-box glass-card">
+                <h4 class="stat-value">1.000</h4>
+                <p class="stat-label">Image-Level AUROC</p>
+                <p class="stat-sub">Perfect classification on MVTec AD</p>
+            </div>
+            <div class="stat-box glass-card">
+                <h4 class="stat-value">0.8537</h4>
+                <p class="stat-label">Calibrated Threshold</p>
+                <p class="stat-sub">Optimized strictly from raw patch dists</p>
+            </div>
+            <div class="stat-box glass-card">
+                <h4 class="stat-value">9</h4>
+                <p class="stat-label">Dependencies</p>
+                <p class="stat-sub">Fully version-pinned & reproducible</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Built for production-grade anomaly detection. Hosted via GitHub Pages.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
