@@ -2,15 +2,6 @@
 __pycache__/
 *.py[cod]
 
-# Model weights and memory banks
-# (Allow specific files needed for deployment)
-!memory_bank.pt
-!threshold.json
-# Wait, let's just comment out the broad ignore or keep it but whitelist
-*.pt
-*.pth
-!memory_bank.pt
-
 # Dataset folders
 dataset/
 defect-detection/
@@ -25,6 +16,3 @@ heatmaps/
 eval_output.txt
 auroc_result.txt
 
-# Threshold calibration
-# !threshold.json
-!threshold.json
