@@ -1,3 +1,12 @@
+---
+title: Defect AI API
+emoji: 🔍
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+pinned: false
+---
+
 # Self-Supervised Defect Detection (PatchCore-Lite)
 
 An end-to-end **"Label-Free"** computer vision pipeline for detecting unknown surface defects, training **exclusively** on images of perfect parts.
