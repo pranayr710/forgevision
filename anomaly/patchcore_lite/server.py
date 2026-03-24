@@ -20,6 +20,16 @@ from utils import compute_distance, generate_heatmap, overlay_heatmap
 # ── API Initialization ──
 app = FastAPI(title="DefectAI API", version="1.0.0")
 
+# Enable CORS so the GitHub Pages frontend can access this backend from anywhere
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins (e.g. your github.io domain)
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods (POST, GET, etc.)
+    allow_headers=["*"],  # Allows all headers
+)
+
 # Define API routes first
 
 print(f"Using device: {config.DEVICE}")
