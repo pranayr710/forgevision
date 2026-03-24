@@ -3,106 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Defect AI | Self-Supervised Defect Detection</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>Defect AI | Industrial Inspection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="blob-bg"></div>
-    <div class="blob-bg blob-2"></div>
-    
     <nav class="navbar">
-        <div class="logo">Defect<span class="accent">AI</span></div>
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Defect AI
+        </div>
         <div class="nav-links">
-            <a href="#how-it-works">Architecture</a>
-            <a href="#results">Results</a>
-            <a href="https://github.com" target="_blank" class="btn-outline">View Code</a>
+            <span class="badge">Production Ready</span>
         </div>
     </nav>
 
-    <header class="hero">
-        <div class="hero-content">
-            <div class="badge">PatchCore-Lite Implementation</div>
-            <h1 class="hero-title">Zero-Shot Defect Detection<br>Powered by <span class="gradient-text">Memory Banks</span></h1>
-            <p class="hero-subtitle">Train on perfect samples only. Detect anomalies instantly with self-supervised feature extraction via frozen ResNet18/DINOv2 backbones.</p>
-            <div class="hero-actions">
-                <a href="https://github.com" target="_blank" class="btn-primary">Explore Repository</a>
-                <a href="#how-it-works" class="btn-secondary">Learn More</a>
-            </div>
+    <main class="container">
+        <div class="header-section">
+            <h1>Automated Surface Inspection</h1>
+            <p>Upload a part image below. Our self-supervised model will analyze feature deviations to instantly identify anomalies, cracks, and defects.</p>
         </div>
-        
-        <div class="hero-visual">
-            <div class="glass-card mockup-card">
-                <div class="mockup-header">
-                    <span class="dot red"></span>
-                    <span class="dot yellow"></span>
-                    <span class="dot green"></span>
-                    <span class="mockup-title">app.py — Interactive Inspection</span>
+
+        <div class="app-card">
+            
+            <!-- Inputs (Left Column) -->
+            <div class="app-pane">
+                <div class="pane-header">
+                    <h3>Upload Part Image</h3>
+                    <p class="sub-text">The API will generate a binary explanation automatically.</p>
                 </div>
-                <!-- Simulating the Gradio UI -->
-                <div class="mockup-body">
-                    <div class="mockup-input">
-                        <p class="mockup-label">Input Image (Hazelnut)</p>
-                        <div class="mockup-img-placeholder input-img"></div>
+                <div class="upload-area" id="upload-zone" style="min-height: 250px; position: relative;">
+                    <input type="file" id="image-upload" accept="image/png, image/jpeg" hidden>
+                    
+                    <!-- Webcam Elements -->
+                    <video id="webcam-video" autoplay playsinline style="display: none; width: 100%; height: 100%; object-fit: cover; position: absolute; z-index: 5;"></video>
+                    <canvas id="webcam-canvas" style="display: none;"></canvas>
+                    <button id="capture-btn" style="display: none; position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 10; padding: 8px 16px; background: #ef4444; color: white; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">🔴 Capture & Analyze</button>
+
+                    <div class="upload-placeholder" id="upload-placeholder" style="z-index: 10; position: relative; background: rgba(255,255,255,0.7); padding: 15px; border-radius: 12px; backdrop-filter: blur(4px);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" class="upload-icon" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                        <p><strong>Click to upload part</strong></p>
+                        <p style="margin: 10px 0;">- OR -</p>
+                        <button id="webcam-btn" style="padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 500;">📷 Start Webcam</button>
                     </div>
-                    <div class="mockup-output">
-                        <p class="mockup-label">Anomaly Heatmap (Score: 1.021)</p>
-                        <div class="mockup-img-placeholder heatmap-img"></div>
-                        <div class="decision-badge defective">🚨 DEFECTIVE</div>
+                    <img id="preview-img" style="display: none; z-index: 6;">
+                </div>
+                
+                <!-- Status metrics below input for better flow -->
+                <div class="metrics-card" id="metrics-card" style="display: none; margin-top: 2rem;">
+                    <div class="metric-row">
+                        <span class="metric-label">Decision:</span>
+                        <span id="decision-badge" class="badge-status">PENDING</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Anomaly Score:</span>
+                        <span id="score-val" class="metric-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outputs (Right Column) -->
+            <div class="app-pane result-pane">
+                <div class="pane-header">
+                    <h3>Analysis Results</h3>
+                </div>
+                
+                <div id="loader" class="loader-container" style="display: none; margin: auto;">
+                    <div class="spinner"></div><p>Analyzing...</p>
+                </div>
+                
+                <div class="empty-state" id="empty-state" style="margin: auto;"><p>Awaiting upload...</p></div>
+                
+                <!-- Grid for outputs -->
+                <div id="results-grid" style="display: none; grid-template-columns: 1fr; gap: 1rem; width: 100%;">
+                    <div>
+                        <p class="metric-label" style="margin-bottom: 0.5rem;">Heatmap Overlay</p>
+                        <div class="result-display" style="height: 200px;">
+                            <img id="heatmap-img" style="display: none;">
+                        </div>
+                    </div>
+                    <div>
+                        <p class="metric-label" style="margin-bottom: 0.5rem;">AI Binary Explanation</p>
+                        <div class="result-display" style="height: 200px;">
+                            <img id="gt-result-img" style="display: none;">
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </header>
+    </main>
 
-    <section id="how-it-works" class="section">
-        <h2 class="section-title">How It <span class="accent">Forces Normalcy</span></h2>
-        <p class="section-desc">Traditional AI requires labeling thousands of defective parts. This model learns what "perfect" looks like and flags any deviation.</p>
-        
-        <div class="features-grid">
-            <div class="feature-card glass-card">
-                <div class="feature-icon">🔍</div>
-                <h3>1. Feature Extraction</h3>
-                <p>Images are processed through a frozen ResNet18 or DINOv2. Deep, multi-scale features are extracted and L2-normalized across layers (dim=1) for scale-invariant distance comparison.</p>
-            </div>
-            <div class="feature-card glass-card">
-                <div class="feature-icon">🧠</div>
-                <h3>2. Coreset Memory Bank</h3>
-                <p>Instead of saving every patch, we use greedy coreset subsampling. A massive 400,000+ patch repository is distilled into a sparse, hyper-efficient 4,000 patch memory bank (1% sampling).</p>
-            </div>
-            <div class="feature-card glass-card">
-                <div class="feature-icon">⚖️</div>
-                <h3>3. Distance & Decision</h3>
-                <p>New images are scored by computing the maximum Euclidean distance of their patches to the closest neighbors in the memory bank. If the raw distance exceeds the Youden-J optimal threshold, it's flagged.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="results" class="section">
-        <h2 class="section-title">Verified <span class="gradient-text">Results</span></h2>
-        <div class="stats-container">
-            <div class="stat-box glass-card">
-                <h4 class="stat-value">1.000</h4>
-                <p class="stat-label">Image-Level AUROC</p>
-                <p class="stat-sub">Perfect classification on MVTec AD</p>
-            </div>
-            <div class="stat-box glass-card">
-                <h4 class="stat-value">0.8537</h4>
-                <p class="stat-label">Calibrated Threshold</p>
-                <p class="stat-sub">Optimized strictly from raw patch dists</p>
-            </div>
-            <div class="stat-box glass-card">
-                <h4 class="stat-value">9</h4>
-                <p class="stat-label">Dependencies</p>
-                <p class="stat-sub">Fully version-pinned & reproducible</p>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <p>Built for production-grade anomaly detection. Hosted via GitHub Pages.</p>
-    </footer>
-    
     <script src="script.js"></script>
 </body>
 </html>
