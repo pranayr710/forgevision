@@ -105,7 +105,7 @@ async function handleProcess(fileOrBlob) {
     formData.append('file', fileOrBlob, 'upload.jpg');
 
     try {
-        const res = await fetch('/api/inspect', { method: 'POST', body: formData });
+        const res = await fetch('https://pranayr710-defect-api.hf.space/api/inspect', { method: 'POST', body: formData });
         const data = await res.json();
 
         if (data.error) {
@@ -140,7 +140,7 @@ async function handleProcess(fileOrBlob) {
         scoreVal.textContent = data.score.toFixed(4) + ` / Threshold: ${data.threshold.toFixed(4)}`;
 
     } catch (err) {
-        alert("Failed to connect to the analysis engine. Is server.py running?");
+        alert("Wait a moment! The Hugging Face backend is starting up or disconnected. Check progress here: https://huggingface.co/spaces/pranayr710/defect-api");
         loader.style.display = 'none';
         emptyState.style.display = 'block';
     }
