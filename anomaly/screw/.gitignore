@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data & Large files
+# memory_bank_perfect.pt  <- WE WANT THIS, but via LFS. gitignore should not block it.
+
+# Diagnostic Outputs
+heatmap.jpg
+result_overlay.jpg
+caliper_*.png
+
+# IDEs
+.vscode/
+.idea/
+.gradio/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Executables
+*.exe
+a.exe
