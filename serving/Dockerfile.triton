@@ -1,0 +1,24 @@
+FROM nvcr.io/nvidia/tritonserver:24.03-py3
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    cmake \
+    libopencv-dev \
+    libeigen3-dev \
+    gcc \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+RUN pip3 install --no-cache-dir \
+    opencv-python-headless \
+    torch \
+    torchvision \
+    numpy \
+    scipy
+
+# We will mount the model repository, but we need to compile the library.
+# We'll do a trick: we'll have a script that compiles it on container start 
+# or we can build it now if we have the sources in context.
+
+WORKDIR /opt/tritonserver

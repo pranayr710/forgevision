@@ -1,0 +1,48 @@
+# Logs
+*.log
+VisionOS-pre_release/ai_service.log
+VisionOS-pre_release/conveyor.log
+VisionOS-pre_release/quality-inspection-app/backend.log
+VisionOS-pre_release/quality-inspection-app/server.log
+
+# Node
+node_modules/
+VisionOS-pre_release/node_runtime/
+VisionOS-pre_release/quality-inspection-app/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+env_linux/
+venv/
+VisionOS-pre_release/screw_final/screw1/screw_detection/screw_detection/env_linux/
+VisionOS-pre_release/aqc-anomaly-detection-main/venv/
+
+# Binaries & Large Files
+*.so
+*.so.*
+*.pt
+*.pkl
+*.bin
+*.weights
+*.o
+*.d
+*.marks
+*.marks.*
+build/
+bin/
+cmake-build/
+CMakeFiles/
+
+# Databases
+*.db
+VisionOS-pre_release/quality-inspection-app/inspections.db
+
+# Large Images (already committed, but safe to exclude)
+# bolt_bbox.png
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store

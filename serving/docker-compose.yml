@@ -1,0 +1,30 @@
+services:
+  triton:
+    build:
+      context: .
+      dockerfile: Dockerfile.triton
+    container_name: triton_visionos
+    shm_size: '2gb'
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    volumes:
+      - ./model_repository:/models
+      - ./assignment1:/src/assignment1
+    command: >
+      bash -c "cd /src/assignment1 && 
+               mkdir -p build && cd build && 
+               cmake .. && make -j$(nproc) && 
+               cp libbolt_metrology.so /models/bolt_metrometer/1/ && 
+               tritonserver --model-repository=/models"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

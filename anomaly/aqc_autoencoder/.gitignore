@@ -1,0 +1,31 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.env/
+
+# Logs and temp files
+*.log
+*.tmp
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# PyTorch / TensorFlow
+*.pt
+*.pth
+
+# Pickle files
+*.pkl
+
+# Large directories
+data/
+results/
+inference_output/
+models/

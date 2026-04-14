@@ -1,0 +1,31 @@
+# AQC Anomaly Detection — Default Configuration
+
+data:
+  root_path: "data"
+  categories:
+    - "screw"
+  image_size: 256       # Resize images to this size
+  crop_size: 224        # Center-crop to this size (ResNet input)
+
+model:
+  backbone: "resnet18" 
+    # Feature layer indices to extract (ResNet blocks)
+  layer_indices:
+    - 1   # layer1 output (64-d,  56×56)
+    - 2   # layer2 output (128-d, 28×28)
+    - 3   # layer3 output (256-d, 14×14)
+  n_features: 100       # Random dimensionality reduction target
+  seed: 42
+
+train:
+  batch_size: 32
+  num_workers: 4
+  save_dir: "models"
+
+evaluate:
+  batch_size: 32
+  num_workers: 4
+  results_dir: "results"
+
+inference:
+  device: "cpu"          # Override to "cuda" if GPU using gpu

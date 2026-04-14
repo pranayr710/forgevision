@@ -1,0 +1,5 @@
+{
+  "name": "Quality Inspection App",
+  "description": "A web app for operators to perform quality inspection of parts, create labeled datasets, and view real-time statistics like PPM and quality efficiency.",
+  "requestFramePermissions": []
+}
