@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+.cache/
+recipe.json
+template.png
+uploads/
+visual_reports/
+artifacts/
+scratch/
+audit_results.txt
+config.json
+debug_thresh.png
+run_final.txt
