@@ -27,12 +27,24 @@ option ( BUILD_SHARED "Build basler_camera as a shared library" OFF )
 list ( PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake" )
 
 # ---------------------------------------------------------------------------
-# Force SIMULATED_CAMERA mode (Docker-free / Hardware-free)
+# Real camera when the Pylon SDK is installed, simulator otherwise.
+#   -DPYLON_ROOT=/opt/pylon        where the SDK is (or export PYLON_ROOT)
+#   -DSIMULATED_CAMERA=ON          force the simulator even if Pylon is found
+# The simulator (src/BaslerCamera_Sim.cpp) serves frames through the same
+# BaslerCamera interface, so everything downstream builds and runs in CI.
 # ---------------------------------------------------------------------------
-message ( WARNING "Forcing SIMULATED_CAMERA mode for this environment." )
-set ( SIMULATED_CAMERA ON )
-add_compile_definitions ( SIMULATED_CAMERA )
-set(Pylon_FOUND FALSE)
+option ( SIMULATED_CAMERA "Build the camera simulator instead of the Pylon driver" OFF )
+if ( NOT SIMULATED_CAMERA )
+    find_package ( Pylon QUIET )
+    if ( NOT Pylon_FOUND )
+        message ( STATUS "Pylon SDK not found (set PYLON_ROOT) -- building the simulator" )
+        set ( SIMULATED_CAMERA ON )
+    endif ()
+endif ()
+if ( SIMULATED_CAMERA )
+    add_compile_definitions ( SIMULATED_CAMERA )
+    set ( Pylon_FOUND FALSE )
+endif ()
 
 # ---------------------------------------------------------------------------
 # Find OpenCV

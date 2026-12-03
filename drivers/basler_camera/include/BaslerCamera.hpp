@@ -46,7 +46,7 @@ using ReconnectCallback = std::function<void(const std::string &serialNumber)>;
 /// Typical usage:
 /// \code
 ///   BaslerCamera cam;
-///   cam.setFrameCallback([](const cv::Mat& img, uint64_t n, uint64_t ts){ ...
+///   cam.setFrameCallback([](const cv::Mat& img, uint64_t n, uint64_t ts, bool part){ ...
 ///   }); cam.open("12345678");          // by serial number, or empty for first
 ///   found cam.setParameters(params); cam.startGrabbing();
 ///   // ... do work ...
@@ -218,6 +218,12 @@ private:
   VirtualTriggerConfig m_triggerConfig;
   std::chrono::steady_clock::time_point m_lastTriggerTime;
   std::mutex m_triggerMutex;
+
+#ifdef SIMULATED_CAMERA
+  // Simulator state: the parameters last set, and where frames come from.
+  CameraParameters m_simParams;
+  bool m_simOpen{false};
+#endif
 };
 
 } // namespace basler_driver

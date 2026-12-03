@@ -3,7 +3,7 @@
 #
 # Searches (in order):
 #   1. MVSDK_ROOT environment variable
-#   2. /home/ansh/drivers/linuxSDK_V2.1.0.49202602041120  (known SDK path)
+#   2. MVSDK_ROOT CMake variable
 #   3. /opt/MVSDK
 #   4. Standard system paths
 #
@@ -34,7 +34,7 @@ endif()
 # --------------------------------------------------------------------------
 set(_MVSDK_SEARCH_ROOTS
     "$ENV{MVSDK_ROOT}"
-    "/home/ansh/drivers/linuxSDK_V2.1.0.49202602041120"
+    "${MVSDK_ROOT}"
     "/opt/MVSDK"
 )
 

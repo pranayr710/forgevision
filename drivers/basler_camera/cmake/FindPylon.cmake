@@ -14,10 +14,11 @@
 # Pylon_LIBRARIES
 # Pylon_VERSION
 
-# Honour the PYLON_ROOT environment variable, common install prefixes,
-# and the local thirdparty folder established in the VisionOS project.
+# Honour PYLON_ROOT (CMake variable or environment variable), then the
+# installer's default prefixes. The SDK is never vendored into this repo:
+# install it from Basler and point PYLON_ROOT at it (drivers/README.md).
 set ( _PYLON_SEARCH_ROOTS
-    "${CMAKE_CURRENT_LIST_DIR}/../thirdparty/pylon_Linux_SDK_v7.4.0.24590"
+    "${PYLON_ROOT}"
     "$ENV{PYLON_ROOT}"
     /opt/pylon
     /opt/pylon5
@@ -30,6 +31,7 @@ set ( _PYLON_SEARCH_ROOTS
 # ---- 1. Try the official CMake config first ----------------------------------
 find_package ( pylon CONFIG QUIET
     HINTS
+    "${PYLON_ROOT}/lib/cmake/pylon"
     "$ENV{PYLON_ROOT}/lib/cmake/pylon"
     /opt/pylon/lib/cmake/pylon
     /opt/pylon5/lib/cmake/pylon

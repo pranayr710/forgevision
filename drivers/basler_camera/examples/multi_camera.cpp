@@ -111,7 +111,8 @@ int main() {
 
       const std::size_t idx = i; // capture for lambda
       cam->setFrameCallback(
-          [idx](const cv::Mat &frame, uint64_t /*n*/, uint64_t /*ts*/) {
+          [idx](const cv::Mat &frame, uint64_t /*n*/, uint64_t /*ts*/,
+              bool /*isPartPresent*/) {
             std::lock_guard<std::mutex> lk(g_displayMutex);
             g_latestFrames[idx] = frame.clone();
             g_displayDirty.store(true);

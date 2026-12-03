@@ -34,7 +34,7 @@ Mirrors the structure of `basler_camera` and exposes a matching `find_package`-i
 cd /path/to/inspection_camera
 
 # Point CMake to the SDK if not in a standard location
-export MVSDK_ROOT=/home/ansh/drivers/linuxSDK_V2.1.0.49202602041120
+export MVSDK_ROOT=/opt/MVSDK    # wherever the vendor installer put it
 
 cmake -B build \
       -DCMAKE_BUILD_TYPE=Release \

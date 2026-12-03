@@ -1,14 +1,14 @@
 # Logs
 *.log
-VisionOS-pre_release/ai_service.log
-VisionOS-pre_release/conveyor.log
-VisionOS-pre_release/quality-inspection-app/backend.log
-VisionOS-pre_release/quality-inspection-app/server.log
+runtime/ai_service.log
+runtime/conveyor.log
+serving/quality_app/backend.log
+serving/quality_app/server.log
 
 # Node
 node_modules/
-VisionOS-pre_release/node_runtime/
-VisionOS-pre_release/quality-inspection-app/dist/
+runtime/node_runtime/
+serving/quality_app/dist/
 
 # Python
 __pycache__/
@@ -16,8 +16,7 @@ __pycache__/
 *$py.class
 env_linux/
 venv/
-VisionOS-pre_release/screw_final/screw1/screw_detection/screw_detection/env_linux/
-VisionOS-pre_release/aqc-anomaly-detection-main/venv/
+anomaly/aqc_autoencoder/venv/
 
 # Binaries & Large Files
 *.so
@@ -37,12 +36,21 @@ CMakeFiles/
 
 # Databases
 *.db
-VisionOS-pre_release/quality-inspection-app/inspections.db
+serving/quality_app/inspections.db
 
-# Large Images (already committed, but safe to exclude)
-# bolt_bbox.png
 
 # IDEs
 .vscode/
 .idea/
 .DS_Store
+
+# Vendor camera SDKs are installed separately, never committed (see drivers/README.md)
+drivers/*/thirdparty/
+# Raw camera frames and datasets
+*.bmp
+data/
+anomaly/data/
+# Trained memory banks / weights
+*.pth
+*.onnx
+*.npy

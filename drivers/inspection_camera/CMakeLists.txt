@@ -14,7 +14,13 @@ list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 # -------------------------------------------------------------------------
 # Dependencies
 # -------------------------------------------------------------------------
-find_package(MVSDK REQUIRED)
+find_package(MVSDK)
+if(NOT MVSDK_FOUND)
+    # The vendor SDK is not redistributable; without it there is nothing to build.
+    message(WARNING "MindVision MVSDK not found -- skipping inspection_camera. "
+                    "Install it and set MVSDK_ROOT (see drivers/README.md).")
+    return()
+endif()
 find_package(OpenCV REQUIRED COMPONENTS core imgproc highgui)
 
 # -------------------------------------------------------------------------

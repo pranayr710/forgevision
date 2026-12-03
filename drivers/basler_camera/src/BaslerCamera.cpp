@@ -1,4 +1,5 @@
 #include "BaslerCamera.hpp"
+#include "PartPresence.hpp"
 
 #ifndef SIMULATED_CAMERA
 // Pylon SDK headers
@@ -483,33 +484,9 @@ void BaslerCamera::grabLoop() {
       {
         std::lock_guard<std::mutex> lock(m_triggerMutex);
         if (m_triggerConfig.enabled) {
-          // 1. Extract Detection ROI
-          cv::Mat gray;
-          cv::cvtColor(owned, gray, cv::COLOR_BGR2GRAY);
-          
-          ROI dRoi = m_triggerConfig.detectionROI;
-          // Default to center 30% if ROI is not set
-          if (dRoi.width <= 0 || dRoi.height <= 0) {
-            dRoi.width = gray.cols * 0.4;
-            dRoi.height = gray.rows * 0.4;
-            dRoi.offsetX = (gray.cols - dRoi.width) / 2;
-            dRoi.offsetY = (gray.rows - dRoi.height) / 2;
-          }
+          const double density =
+              edgeDensityPercent(owned, m_triggerConfig.detectionROI);
 
-          cv::Rect roiRect(dRoi.offsetX, dRoi.offsetY, dRoi.width, dRoi.height);
-          // Safety clamp
-          roiRect &= cv::Rect(0, 0, gray.cols, gray.rows);
-          
-          cv::Mat roiMat = gray(roiRect);
-          
-          // 2. Edge Detection
-          cv::Mat edges;
-          cv::Canny(roiMat, edges, 50, 150);
-          
-          // 3. Density Calculation
-          double nonZeroCount = cv::countNonZero(edges);
-          double density = (nonZeroCount / (roiRect.width * roiRect.height)) * 100.0;
-          
           if (density > m_triggerConfig.threshold) {
              // Check cooldown
              auto now = std::chrono::steady_clock::now();

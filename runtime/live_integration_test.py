@@ -21,7 +21,7 @@ print(f"Server Response: {resp.status_code} - {resp.json()}")
 
 # 3. Trigger Actual Inspection via REST API
 payload = {
-    "operatorId": "Antigravity-LIVE",
+    "operatorId": "live-integration-test",
     "lineId": "L-MAIN",
     "image": img_b64
 }

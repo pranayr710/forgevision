@@ -87,7 +87,7 @@ int main(int argc, char *argv[]) {
   auto lastFpsTime = std::chrono::steady_clock::now();
 
   cam->setFrameCallback([&](const cv::Mat &frame, uint64_t frameNr,
-                            uint64_t /*ts*/) {
+                            uint64_t /*ts*/, bool /*isPartPresent*/) {
     ++frameCount;
 
     // Display the frame
