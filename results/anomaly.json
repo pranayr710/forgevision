@@ -1,0 +1,79 @@
+{
+  "dataset": "MVTec AD / screw",
+  "train_images": 320,
+  "test_images": 160,
+  "eval_size": 256,
+  "machine": "x86_64, 4 threads, CPU",
+  "torch": "2.15.0+cu132",
+  "models": {
+    "padim": {
+      "image_auroc": 0.787,
+      "pixel_auroc": 0.9776,
+      "aupro_0.3": 0.9124,
+      "image_auroc_by_defect": {
+        "manipulated_front": 0.9136,
+        "scratch_head": 0.8699,
+        "scratch_neck": 0.8195,
+        "thread_side": 0.667,
+        "thread_top": 0.6532
+      },
+      "triage_two_fold": {
+        "escaped_defects": 4,
+        "false_rejects": 2,
+        "reviewed": 122,
+        "parts": 160,
+        "review_rate": 0.762
+      },
+      "memory_bank_mb": 120.83,
+      "fit_seconds": 11.0,
+      "latency_ms_batch1_median": 32.1,
+      "throughput_img_per_s_batched": 62.8
+    },
+    "patchcore_lite": {
+      "image_auroc": 0.8805,
+      "pixel_auroc": 0.9631,
+      "aupro_0.3": 0.8287,
+      "image_auroc_by_defect": {
+        "manipulated_front": 0.7947,
+        "scratch_head": 0.9197,
+        "scratch_neck": 0.9541,
+        "thread_side": 0.8526,
+        "thread_top": 0.877
+      },
+      "triage_two_fold": {
+        "escaped_defects": 2,
+        "false_rejects": 1,
+        "reviewed": 112,
+        "parts": 160,
+        "review_rate": 0.7
+      },
+      "memory_bank_mb": 3.68,
+      "fit_seconds": 188.2,
+      "latency_ms_batch1_median": 14.6,
+      "throughput_img_per_s_batched": 84.9
+    },
+    "patchcore": {
+      "image_auroc": 0.9268,
+      "pixel_auroc": 0.9649,
+      "aupro_0.3": 0.8312,
+      "image_auroc_by_defect": {
+        "manipulated_front": 0.9654,
+        "scratch_head": 0.9035,
+        "scratch_neck": 0.9932,
+        "thread_side": 0.8134,
+        "thread_top": 0.9523
+      },
+      "triage_two_fold": {
+        "escaped_defects": 1,
+        "false_rejects": 5,
+        "reviewed": 55,
+        "parts": 160,
+        "review_rate": 0.344
+      },
+      "memory_bank_mb": 14.7,
+      "fit_seconds": 185.2,
+      "latency_ms_batch1_median": 70.7,
+      "throughput_img_per_s_batched": 15.5
+    }
+  }
+}
