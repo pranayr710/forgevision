@@ -14,9 +14,9 @@ services:
       - "8002:8002"
     volumes:
       - ./model_repository:/models
-      - ./assignment1:/src/assignment1
+      - ../metrology:/src/metrology
     command: >
-      bash -c "cd /src/assignment1 && 
+      bash -c "cd /src/metrology && 
                mkdir -p build && cd build && 
                cmake .. && make -j$(nproc) && 
                cp libbolt_metrology.so /models/bolt_metrometer/1/ && 

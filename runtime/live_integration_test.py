@@ -4,7 +4,7 @@ import json
 import os
 
 # 1. Load a real working image and encode to Base64
-image_path = "assignment1/testcase_1.jpeg"
+image_path = os.environ.get("FORGEVISION_TEST_IMAGE", "metrology/testcase_1.jpeg")
 with open(image_path, "rb") as f:
     img_b64 = base64.b64encode(f.read()).decode('utf-8')
 

@@ -90,6 +90,9 @@ def process_video(input_path, output_path, limit_frames=100):
     print(f"Analysis complete. Saved to {output_path}")
 
 if __name__ == "__main__":
-    VIDEO_PATH = "/home/meghapranay/bolt_dimensions-main_alldimensinosmeasured_24-04/WhatsApp Video 2026-04-23 at 15.36.15.mp4"
+    import sys
+    if len(sys.argv) < 2:
+        raise SystemExit("usage: python video_engine.py <video.mp4>")
+    VIDEO_PATH = sys.argv[1]
     OUTPUT_PATH = "scratch/bolt_inspection_audit.mp4"
     process_video(VIDEO_PATH, OUTPUT_PATH, limit_frames=50) # Small batch for testing

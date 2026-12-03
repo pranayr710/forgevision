@@ -43,6 +43,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Dependencies
-        run: pip install opencv-python-headless numpy pytest scikit-learn
-      - name: Calibration tests
-        run: python -m pytest -q calibration
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install opencv-python-headless numpy scipy scikit-learn pytest
+      - name: Calibration, decision and anomaly tests
+        run: python -m pytest -q calibration decision anomaly/tests

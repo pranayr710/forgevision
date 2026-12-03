@@ -1,10 +1,11 @@
 #!/bin/bash
 
 # REBUILT VisionOS Master Launch Script (v4.0 - Ultra Stable)
-PROJECT_ROOT="/home/meghapranay/visionsystem/VisionOS-pre_release"
-APP_DIR="$PROJECT_ROOT/quality-inspection-app"
-PYTHON_BIN="$PROJECT_ROOT/screw_final/screw1/screw_detection/screw_detection/env_linux/bin/python3"
-export PATH="$PROJECT_ROOT/node_runtime/bin:$PATH"
+# Run from anywhere: paths are relative to this script's repository.
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"          # runtime/
+REPO_ROOT="$(dirname "$PROJECT_ROOT")"
+APP_DIR="$REPO_ROOT/serving/quality_app"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
 
 echo "Stopping existing services..."
 pkill -9 -f "native_ai_service|server.js|smart_conveyor" || true

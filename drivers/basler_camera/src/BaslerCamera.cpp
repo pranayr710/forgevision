@@ -336,8 +336,8 @@ void BaslerCamera::grabLoop() {
   uint64_t frameNr = 0;
   // Load sample images for simulation
   std::vector<std::string> simImages = {
-      "assignment1/testcase_1.jpeg",
-      "assignment1/caliper_horizontal_perfect.png"
+      "metrology/testcase_1.jpeg",
+      "runtime/caliper_horizontal_perfect.png"
   };
   int imgIdx = 0;
 

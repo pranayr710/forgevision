@@ -8,9 +8,12 @@ import time
 import uuid
 
 # Absolute paths for stability
-PROJECT_ROOT = "/home/meghapranay/visionsystem/VisionOS-pre_release"
-CALIPER_BIN = os.path.join(PROJECT_ROOT, "assignment1/build/caliper")
-SCREW_ENGINE_DIR = os.path.join(PROJECT_ROOT, "screw_final/screw1/screw_detection/screw_detection")
+# Paths relative to the repository; override with environment variables.
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CALIPER_BIN = os.environ.get("FORGEVISION_CALIPER",
+                             os.path.join(PROJECT_ROOT, "build", "metrology", "caliper"))
+SCREW_ENGINE_DIR = os.environ.get("FORGEVISION_SCREW_ENGINE",
+                                  os.path.join(PROJECT_ROOT, "anomaly", "screw"))
 
 import sys
 sys.path.append(SCREW_ENGINE_DIR)
