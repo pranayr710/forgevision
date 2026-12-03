@@ -1,9 +1,9 @@
 #ifndef EDGE_PAIR_DETECTOR_H
 #define EDGE_PAIR_DETECTOR_H
 
-#include <vector>
 #include <algorithm>
 #include <cmath>
+#include <vector>
 
 namespace EdgePairDetector {
 
@@ -13,6 +13,11 @@ namespace EdgePairDetector {
         bool valid = false;
     };
 
+    /**
+     * @brief The two edges of a part along one ray: the strongest gradient
+     *        peak and its opposite-polarity partner (see below), returned in
+     *        ray order (firstIdx < secondIdx).
+     */
     inline EdgePair findEdgePairs(
         const std::vector<double>& gradient,
         double magnitudeThreshold = 10.0,
@@ -20,44 +25,47 @@ namespace EdgePairDetector {
     ) {
         if (gradient.size() < static_cast<size_t>(minGap)) return {};
 
-        int firstIdx = -1;
-        double maxMag1 = 0.0;
-
-        // 1. Find the FIRST strongest peak (TOP edge)
+        // Local maxima of |gradient| above the threshold.
+        std::vector<int> peaks;
         for (int i = 1; i < (int)gradient.size() - 1; ++i) {
-            double absVal = std::abs(gradient[i]);
-            if (absVal > std::abs(gradient[i - 1]) && absVal > std::abs(gradient[i + 1])) {
-                if (absVal > magnitudeThreshold && absVal > maxMag1) {
-                    maxMag1 = absVal;
-                    firstIdx = i;
-                }
-            }
+            const double a = std::abs(gradient[i]);
+            if (a > magnitudeThreshold &&
+                a > std::abs(gradient[i - 1]) && a > std::abs(gradient[i + 1]))
+                peaks.push_back(i);
         }
+        if (peaks.size() < 2) return {};
 
-        if (firstIdx == -1) return {};
+        // 1. The strongest edge, wherever it is.
+        int strongest = -1;
+        for (int i : peaks)
+            if (strongest < 0 || std::abs(gradient[i]) > std::abs(gradient[strongest]))
+                strongest = i;
 
-        // 2. Search for the SECOND strongest peak AFTER the first one
-        int secondIdx = -1;
-        double maxMag2 = 0.0;
-        int searchStart = firstIdx + minGap;
-
-        for (int i = searchStart; i < (int)gradient.size() - 1; ++i) {
-            double absVal = std::abs(gradient[i]);
-            if (absVal > std::abs(gradient[i - 1]) && absVal > std::abs(gradient[i + 1])) {
-                if (absVal > magnitudeThreshold && absVal > maxMag2) {
-                    maxMag2 = absVal;
-                    secondIdx = i;
-                }
-            }
+        // 2. Its partner: the strongest peak of OPPOSITE polarity at least
+        //    minGap away, on the side polarity says it must be. Entering a
+        //    part and leaving it change brightness in opposite directions,
+        //    so a falling edge pairs with a rising edge after it, and a
+        //    rising edge with a falling edge before it.
+        //
+        //    This used to be "the strongest peak AFTER the strongest one",
+        //    any polarity: a part whose far edge had more contrast lost the
+        //    ray entirely, and on a clean back-lit shaft that was every ray
+        //    (tests/test_subpixel.cpp, EdgePair.*).
+        const bool strongestFalls = gradient[strongest] < 0;
+        int partner = -1;
+        for (int i : peaks) {
+            if (std::abs(i - strongest) < minGap) continue;
+            if ((gradient[i] < 0) == strongestFalls) continue;         // same polarity
+            if (strongestFalls ? (i < strongest) : (i > strongest)) continue; // wrong side
+            if (partner < 0 || std::abs(gradient[i]) > std::abs(gradient[partner]))
+                partner = i;
         }
+        if (partner < 0) return {};
 
         EdgePair result;
-        if (secondIdx != -1) {
-            result.firstIdx = firstIdx;
-            result.secondIdx = secondIdx;
-            result.valid = true;
-        }
-
+        result.firstIdx = std::min(strongest, partner);
+        result.secondIdx = std::max(strongest, partner);
+        result.valid = true;
         return result;
     }
 

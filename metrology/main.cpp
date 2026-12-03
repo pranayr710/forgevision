@@ -15,12 +15,18 @@ cv::Mat loadImage(const std::string &path) {
 int main(int argc, char **argv) {
   bool jsonOutput = false;
   std::string imgPath = "";
+  std::string specPath = "";
+  bool fixedWindows = false;
 
   // Parse arguments
   for (int i = 1; i < argc; ++i) {
     std::string arg = argv[i];
     if (arg == "--json") {
       jsonOutput = true;
+    } else if (arg == "--fixed-windows") {
+      fixedWindows = true;
+    } else if (arg == "--spec" && i + 1 < argc) {
+      specPath = argv[++i];
     } else if (imgPath == "") {
       imgPath = arg;
     }
@@ -48,6 +54,15 @@ int main(int argc, char **argv) {
   }
 
   metrology::Config config;
+  config.autoLocate = !fixedWindows;
+  if (!specPath.empty()) {
+    try {
+      config.spec = metrology::loadSpec(specPath);
+    } catch (const std::exception &e) {
+      std::cerr << "[ERROR] " << e.what() << "\n";
+      return 1;
+    }
+  }
   metrology::MetrologyEngine engine(config);
 
   auto t_start = std::chrono::high_resolution_clock::now();
@@ -63,7 +78,15 @@ int main(int argc, char **argv) {
               << result.lengthMm << ", \"diameter_mm\": " << result.diameterMm
               << ", \"scale_x\": " << result.scaleX
               << ", \"scale_y\": " << result.scaleY
-              << ", \"perspective_bias\": " << result.perspectiveBias
+              << ", \"length_px\": " << result.lengthPx
+              << ", \"diameter_px\": " << result.diameterPx
+              << ", \"located\": " << (result.windows.located ? "true" : "false")
+              << ", \"window_v\": [" << result.windows.vertical.x << ", "
+              << result.windows.vertical.y << ", " << result.windows.vertical.width
+              << ", " << result.windows.vertical.height << "]"
+              << ", \"window_h\": [" << result.windows.horizontal.x << ", "
+              << result.windows.horizontal.y << ", " << result.windows.horizontal.width
+              << ", " << result.windows.horizontal.height << "]"
               << ", \"errorMessage\": \"" << result.errorMessage << "\"}\n";
   } else {
     std::cout

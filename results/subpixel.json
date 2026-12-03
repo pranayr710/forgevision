@@ -1,0 +1,17 @@
+{
+  "what": "edge location error in px, 8-bit synthetic step edges, contrast 180 grey levels, 20 sub-pixel phases x seeds",
+  "rows": [
+    {"noise_grey": 0.0, "blur_sigma_px": 0.8, "n": 20, "parabolic": {"rms": 0.0130, "max": 0.0181, "failed": 0, "us": 0.86}, "erf": {"rms": 0.0028, "max": 0.0050, "failed": 0, "us": 2.87}},
+    {"noise_grey": 0.0, "blur_sigma_px": 1.2, "n": 20, "parabolic": {"rms": 0.0111, "max": 0.0203, "failed": 0, "us": 0.64}, "erf": {"rms": 0.0025, "max": 0.0058, "failed": 0, "us": 2.72}},
+    {"noise_grey": 0.0, "blur_sigma_px": 2.0, "n": 20, "parabolic": {"rms": 0.0129, "max": 0.0220, "failed": 0, "us": 0.62}, "erf": {"rms": 0.0030, "max": 0.0055, "failed": 0, "us": 2.77}},
+    {"noise_grey": 1.0, "blur_sigma_px": 0.8, "n": 500, "parabolic": {"rms": 0.0203, "max": 0.0486, "failed": 0, "us": 0.64}, "erf": {"rms": 0.0126, "max": 0.0351, "failed": 0, "us": 2.93}},
+    {"noise_grey": 1.0, "blur_sigma_px": 1.2, "n": 500, "parabolic": {"rms": 0.0240, "max": 0.0654, "failed": 0, "us": 0.69}, "erf": {"rms": 0.0154, "max": 0.0474, "failed": 0, "us": 3.05}},
+    {"noise_grey": 1.0, "blur_sigma_px": 2.0, "n": 500, "parabolic": {"rms": 0.0503, "max": 0.1236, "failed": 0, "us": 0.63}, "erf": {"rms": 0.0209, "max": 0.0650, "failed": 0, "us": 3.09}},
+    {"noise_grey": 2.0, "blur_sigma_px": 0.8, "n": 500, "parabolic": {"rms": 0.0307, "max": 0.0768, "failed": 0, "us": 0.64}, "erf": {"rms": 0.0235, "max": 0.0618, "failed": 0, "us": 3.14}},
+    {"noise_grey": 2.0, "blur_sigma_px": 1.2, "n": 500, "parabolic": {"rms": 0.0427, "max": 0.0994, "failed": 0, "us": 0.64}, "erf": {"rms": 0.0287, "max": 0.0791, "failed": 0, "us": 3.39}},
+    {"noise_grey": 2.0, "blur_sigma_px": 2.0, "n": 500, "parabolic": {"rms": 0.0981, "max": 0.2220, "failed": 0, "us": 0.63}, "erf": {"rms": 0.0383, "max": 0.1123, "failed": 0, "us": 3.52}},
+    {"noise_grey": 4.0, "blur_sigma_px": 0.8, "n": 500, "parabolic": {"rms": 0.0563, "max": 0.1328, "failed": 0, "us": 0.79}, "erf": {"rms": 0.0473, "max": 0.1184, "failed": 0, "us": 3.66}},
+    {"noise_grey": 4.0, "blur_sigma_px": 1.2, "n": 500, "parabolic": {"rms": 0.0824, "max": 0.1800, "failed": 0, "us": 0.63}, "erf": {"rms": 0.0574, "max": 0.1608, "failed": 0, "us": 3.80}},
+    {"noise_grey": 4.0, "blur_sigma_px": 2.0, "n": 500, "parabolic": {"rms": 0.2007, "max": 0.4469, "failed": 0, "us": 0.62}, "erf": {"rms": 0.0771, "max": 0.2189, "failed": 0, "us": 3.79}}
+  ]
+}

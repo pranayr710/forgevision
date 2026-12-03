@@ -1,0 +1,9 @@
+{
+  "part": "M16 banjo bolt, shaft",
+  "units": "mm",
+  "source": "Tolerances previously hard-coded in metrology/MetrologyEngine.cpp (+/-0.20 mm on both).",
+  "shaft_length": { "nominal": 47.0, "tol_plus": 0.20, "tol_minus": 0.20 },
+  "shaft_diameter": { "nominal": 15.92, "tol_plus": 0.20, "tol_minus": 0.20 },
+  "length_to_diameter_ratio": { "min": 2.5, "max": 3.2 },
+  "review_band": 0.25
+}

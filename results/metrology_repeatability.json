@@ -1,0 +1,245 @@
+{
+  "what": "same bolt, different positions; mm",
+  "frames": [
+    "Pic_2026_03_31_143103_1.bmp",
+    "Pic_2026_03_31_143108_2.bmp",
+    "Pic_2026_03_31_143112_3.bmp",
+    "Pic_2026_03_31_143118_4.bmp",
+    "Pic_2026_03_31_143122_5.bmp",
+    "Pic_2026_03_31_143127_6.bmp",
+    "Pic_2026_03_31_143135_8.bmp",
+    "Pic_2026_03_31_143139_9.bmp",
+    "Pic_2026_03_31_143143_10.bmp",
+    "Pic_2026_03_31_143146_11.bmp"
+  ],
+  "builds": {
+    "before: original engine": {
+      "command": "caliper built from commit 4f2453a (original engine)",
+      "accepted": "10/10",
+      "length_mm": {
+        "mean": 47.0116,
+        "std": 0.0207,
+        "spread": 0.0647
+      },
+      "diameter_mm": {
+        "mean": 15.92,
+        "std": 0.0167,
+        "spread": 0.055
+      },
+      "per_frame": [
+        {
+          "valid": true,
+          "length_mm": 46.9823,
+          "diameter_mm": 15.8878,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.998,
+          "diameter_mm": 15.8966,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0174,
+          "diameter_mm": 15.9129,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.9706,
+          "diameter_mm": 15.9233,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.029,
+          "diameter_mm": 15.916,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0295,
+          "diameter_mm": 15.921,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0353,
+          "diameter_mm": 15.9392,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0243,
+          "diameter_mm": 15.9338,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0242,
+          "diameter_mm": 15.9271,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0058,
+          "diameter_mm": 15.9428,
+          "errorMessage": ""
+        }
+      ]
+    },
+    "edge-pair fix, fixed windows": {
+      "command": "build/metrology/caliper --fixed-windows",
+      "accepted": "9/10",
+      "length_mm": {
+        "mean": 46.9402,
+        "std": 0.0243,
+        "spread": 0.0795
+      },
+      "diameter_mm": {
+        "mean": 16.8495,
+        "std": 2.7722,
+        "spread": 9.261
+      },
+      "per_frame": [
+        {
+          "valid": true,
+          "length_mm": 46.8893,
+          "diameter_mm": 15.905,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.9172,
+          "diameter_mm": 15.913,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.9349,
+          "diameter_mm": 15.9212,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.9291,
+          "diameter_mm": 15.9297,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.9631,
+          "diameter_mm": 15.9206,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.9249,
+          "diameter_mm": 15.9257,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.9502,
+          "diameter_mm": 15.9465,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.9688,
+          "diameter_mm": 15.9372,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 46.9625,
+          "diameter_mm": 15.9298,
+          "errorMessage": ""
+        },
+        {
+          "valid": false,
+          "length_mm": 46.9617,
+          "diameter_mm": 25.166,
+          "errorMessage": "GEOMETRIC REJECT: Object ratio mismatch (Not a bolt profile)."
+        }
+      ]
+    },
+    "after: located windows": {
+      "command": "build/metrology/caliper",
+      "accepted": "10/10",
+      "length_mm": {
+        "mean": 47.0788,
+        "std": 0.0037,
+        "spread": 0.0114
+      },
+      "diameter_mm": {
+        "mean": 15.9149,
+        "std": 0.0047,
+        "spread": 0.0149
+      },
+      "per_frame": [
+        {
+          "valid": true,
+          "length_mm": 47.0829,
+          "diameter_mm": 15.9107,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0765,
+          "diameter_mm": 15.9114,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0783,
+          "diameter_mm": 15.9175,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0803,
+          "diameter_mm": 15.9176,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0752,
+          "diameter_mm": 15.9102,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0762,
+          "diameter_mm": 15.9134,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0863,
+          "diameter_mm": 15.9237,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.075,
+          "diameter_mm": 15.9144,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.082,
+          "diameter_mm": 15.9088,
+          "errorMessage": ""
+        },
+        {
+          "valid": true,
+          "length_mm": 47.0749,
+          "diameter_mm": 15.9211,
+          "errorMessage": ""
+        }
+      ]
+    }
+  }
+}

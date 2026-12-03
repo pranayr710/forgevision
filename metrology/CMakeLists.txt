@@ -51,3 +51,10 @@ if(MSVC)
     target_compile_definitions(bolt_metrology PRIVATE "METROLOGY_EXPORT=__declspec(dllexport)")
     target_compile_definitions(bolt_metrology PUBLIC "METROLOGY_IMPORT=__declspec(dllimport)")
 endif()
+
+# -- Tests (GoogleTest; system package, else fetched) --
+option(METROLOGY_BUILD_TESTS "Build the GoogleTest suite and the sub-pixel benchmark" ON)
+if(METROLOGY_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
