@@ -1,0 +1,18 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Dataset folders
+dataset/
+defect-detection/
+
+# Generated output artifacts
+results/
+heatmaps/
+*.png
+*.jpg
+
+# Evaluation logs
+eval_output.txt
+auroc_result.txt
+

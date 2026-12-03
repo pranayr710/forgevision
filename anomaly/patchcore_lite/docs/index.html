@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defect AI | Industrial Inspection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Defect AI
+        </div>
+        <div class="nav-links">
+            <span class="badge">Production Ready</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="header-section">
+            <h1>Automated Surface Inspection</h1>
+            <p>Upload a part image below. Our self-supervised model will analyze feature deviations to instantly identify anomalies, cracks, and defects.</p>
+        </div>
+
+        <div class="app-card">
+            
+            <!-- Inputs (Left Column) -->
+            <div class="app-pane">
+                <div class="pane-header">
+                    <h3>Upload Part Image</h3>
+                    <p class="sub-text">The API will generate a binary explanation automatically.</p>
+                </div>
+                <div class="upload-area" id="upload-zone" style="min-height: 250px; position: relative;">
+                    <input type="file" id="image-upload" accept="image/png, image/jpeg" hidden>
+                    
+                    <!-- Webcam Elements -->
+                    <video id="webcam-video" autoplay playsinline style="display: none; width: 100%; height: 100%; object-fit: cover; position: absolute; z-index: 5;"></video>
+                    <canvas id="webcam-canvas" style="display: none;"></canvas>
+                    <button id="capture-btn" style="display: none; position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 10; padding: 8px 16px; background: #ef4444; color: white; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">🔴 Capture & Analyze</button>
+
+                    <div class="upload-placeholder" id="upload-placeholder" style="z-index: 10; position: relative; background: rgba(255,255,255,0.7); padding: 15px; border-radius: 12px; backdrop-filter: blur(4px);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" class="upload-icon" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                        <p><strong>Click to upload part</strong></p>
+                        <p style="margin: 10px 0;">- OR -</p>
+                        <button id="webcam-btn" style="padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 500;">📷 Start Webcam</button>
+                    </div>
+                    <img id="preview-img" style="display: none; z-index: 6;">
+                </div>
+                
+                <!-- Status metrics below input for better flow -->
+                <div class="metrics-card" id="metrics-card" style="display: none; margin-top: 2rem;">
+                    <div class="metric-row">
+                        <span class="metric-label">Decision:</span>
+                        <span id="decision-badge" class="badge-status">PENDING</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Anomaly Score:</span>
+                        <span id="score-val" class="metric-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outputs (Right Column) -->
+            <div class="app-pane result-pane">
+                <div class="pane-header">
+                    <h3>Analysis Results</h3>
+                </div>
+                
+                <div id="loader" class="loader-container" style="display: none; margin: auto;">
+                    <div class="spinner"></div><p>Analyzing...</p>
+                </div>
+                
+                <div class="empty-state" id="empty-state" style="margin: auto;"><p>Awaiting upload...</p></div>
+                
+                <!-- Grid for outputs -->
+                <div id="results-grid" style="display: none; grid-template-columns: 1fr; gap: 1rem; width: 100%;">
+                    <div>
+                        <p class="metric-label" style="margin-bottom: 0.5rem;">Heatmap Overlay</p>
+                        <div class="result-display" style="height: 200px;">
+                            <img id="heatmap-img" style="display: none;">
+                        </div>
+                    </div>
+                    <div>
+                        <p class="metric-label" style="margin-bottom: 0.5rem;">AI Binary Explanation</p>
+                        <div class="result-display" style="height: 200px;">
+                            <img id="gt-result-img" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
