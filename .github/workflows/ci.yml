@@ -34,3 +34,15 @@ jobs:
         run: |
           cmake -S drivers/basler_camera -B build/basler -G Ninja -DBUILD_EXAMPLES=ON
           cmake --build build/basler
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencies
+        run: pip install opencv-python-headless numpy pytest scikit-learn
+      - name: Calibration tests
+        run: python -m pytest -q calibration
